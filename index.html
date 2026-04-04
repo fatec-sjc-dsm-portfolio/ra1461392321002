@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>elisa beninca // portfolio</title>
+  <meta name="description" content="elisa beninca — software developer & data engineering intern at inpe, dsm fatec sjc">
+  <style>
+    @font-face {
+      font-family: 'Kiwi Soda';
+      src: url('fonts/KiwiSoda.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Dank Mono';
+      src: url('fonts/DankMono-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Dank Mono';
+      src: url('fonts/DankMono-Italic.otf') format('opentype');
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'Dogica Pixel';
+      src: url('fonts/dogicapixel.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Dogica Pixel';
+      src: url('fonts/dogicapixelbold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    /* catppuccin mocha */
+    :root {
+      --base:      #1e1e2e;
+      --mantle:    #181825;
+      --crust:     #11111b;
+      --text:      #cdd6f4;
+      --subtext0:  #a6adc8;
+      --subtext1:  #bac2de;
+      --surface0:  #313244;
+      --surface1:  #45475a;
+      --surface2:  #585b70;
+      --overlay0:  #6c7086;
+      --overlay1:  #7f849c;
+      --rosewater: #f5e0dc;
+      --flamingo:  #f2cdcd;
+      --pink:      #f5c2e7;
+      --mauve:     #cba6f7;
+      --red:       #f38ba8;
+      --maroon:    #eba0ac;
+      --peach:     #fab387;
+      --yellow:    #f9e2af;
+      --green:     #a6e3a1;
+      --teal:      #94e2d5;
+      --sky:       #89dceb;
+      --sapphire:  #74c7ec;
+      --blue:      #89b4fa;
+      --lavender:  #b4befe;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--base);
+      color: var(--text);
+      font-family: 'Dank Mono', 'Courier New', monospace;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--mantle); }
+    ::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 2px; }
+
+    /* nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(17,17,27,.93);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--surface0);
+      display: flex;
+      align-items: center;
+      padding: 0.55rem 2rem;
+      gap: 0.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-family: 'Dank Mono', monospace;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--mauve);
+      margin-right: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    nav a {
+      color: var(--overlay1);
+      text-decoration: none;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    nav a:hover {
+      color: var(--mauve);
+      background: rgba(203,166,247,.1);
+    }
+
+    /* main */
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 5.5rem 1.75rem 4rem;
+    }
+
+    section { margin-bottom: 4.5rem; }
+
+    /* hero */
+    .hero {
+      padding: 3rem 0 0.5rem;
+      text-align: center;
+    }
+
+    .hero-ascii {
+      font-family: 'Dank Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--surface2);
+      line-height: 1.4;
+      margin-bottom: 1.75rem;
+      user-select: none;
+    }
+
+    .hero h1 {
+      font-family: 'Kiwi Soda', monospace;
+      font-weight: 400;
+      font-style: normal;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      color: var(--mauve);
+      letter-spacing: -0.01em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--subtext0);
+      margin-bottom: 1.75rem;
+      letter-spacing: 0.02em;
+      min-height: 1.4em;
+    }
+
+    .hero-prefix { color: var(--overlay0); }
+
+    .hero-role {
+      color: var(--mauve);
+      font-style: italic;
+      border-right: 2px solid var(--mauve);
+      padding-right: 2px;
+      animation: role-blink .8s step-end infinite;
+    }
+
+    @keyframes role-blink {
+      50% { border-color: transparent; }
+    }
+
+    .hero-bio {
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      color: var(--subtext1);
+      font-size: 0.92rem;
+      line-height: 1.85;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 2px;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      color: var(--subtext0);
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+
+    .blink { animation: blink 1.1s step-end infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+
+    /* section headers — dogica pixel */
+    .sh {
+      font-family: 'Dogica Pixel', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      -webkit-font-smoothing: none;
+      margin-bottom: 0.4rem;
+    }
+
+    .sh::before { content: '// '; color: var(--overlay0); }
+
+    .sh-blue    { color: var(--blue); }
+    .sh-mauve   { color: var(--mauve); }
+    .sh-peach   { color: var(--peach); }
+    .sh-teal    { color: var(--teal); }
+    .sh-green   { color: var(--green); }
+    .sh-pink    { color: var(--pink); }
+    .sh-lav     { color: var(--lavender); }
+    .sh-yellow  { color: var(--yellow); }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--surface1), transparent);
+      margin-bottom: 1.75rem;
+    }
+
+    /* about */
+    .about-text {
+      color: var(--subtext1);
+      font-size: 0.92rem;
+      line-height: 1.9;
+      max-width: 780px;
+      text-align: justify;
+    }
+
+    .about-text strong { color: var(--text); font-weight: 700; }
+
+    /* education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .edu-card {
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 3px;
+      padding: 0.9rem 1rem;
+    }
+
+    .edu-year   { font-size: 0.78rem; color: var(--overlay0); margin-bottom: 0.25rem; }
+    .edu-title  { font-size: 0.9rem; }
+    .edu-detail { font-size: 0.8rem; color: var(--subtext0); margin-top: 0.15rem; }
+
+    .lang-flag  { width: 24px; height: 16px; object-fit: cover; image-rendering: pixelated; margin-bottom: 0.4rem; }
+
+    /* tags */
+    .tag {
+      display: inline-block;
+      padding: 0.08rem 0.5rem;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      border: 1px solid;
+      margin: 0.15rem 0.08rem;
+      line-height: 1.65;
+    }
+
+    .t-mauve { color: var(--mauve);    border-color: var(--mauve);    background: rgba(203,166,247,.07); }
+    .t-blue  { color: var(--blue);     border-color: var(--blue);     background: rgba(137,180,250,.07); }
+    .t-green { color: var(--green);    border-color: var(--green);    background: rgba(166,227,161,.07); }
+    .t-peach { color: var(--peach);    border-color: var(--peach);    background: rgba(250,179,135,.07); }
+    .t-teal  { color: var(--teal);     border-color: var(--teal);     background: rgba(148,226,213,.07); }
+    .t-sky   { color: var(--sky);      border-color: var(--sky);      background: rgba(137,220,235,.07); }
+    .t-lav   { color: var(--lavender); border-color: var(--lavender); background: rgba(180,190,254,.07); }
+    .t-pink  { color: var(--pink);     border-color: var(--pink);     background: rgba(245,194,231,.07); }
+    .t-yellow{ color: var(--yellow);   border-color: var(--yellow);   background: rgba(249,226,175,.07); }
+
+    /* skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .skill-cat {
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 3px;
+      padding: 0.85rem 0.9rem;
+    }
+
+    .skill-cat h3 {
+      font-family: 'Dogica Pixel', monospace;
+      font-size: 0.44rem;
+      color: var(--overlay0);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      -webkit-font-smoothing: none;
+      margin-bottom: 0.65rem;
+    }
+
+    /* timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 6px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--mauve), var(--blue), var(--teal), var(--green));
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 1.75rem;
+    }
+
+    .tl-item::before {
+      content: '◆';
+      position: absolute;
+      left: -1.75rem;
+      top: 0.9rem;
+      font-size: 0.55rem;
+      color: var(--mauve);
+    }
+
+    .tl-card {
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 3px;
+      padding: 1rem 1.2rem;
+      transition: border-color 0.15s;
+    }
+
+    .tl-card:hover { border-color: var(--surface1); }
+
+    .tl-meta  { font-size: 0.78rem; color: var(--overlay0); margin-bottom: 0.3rem; }
+    .tl-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-desc {
+      font-size: 0.88rem;
+      color: var(--subtext1);
+      line-height: 1.75;
+      margin-bottom: 0.55rem;
+    }
+
+    .tl-contrib {
+      font-size: 0.83rem;
+      color: var(--subtext0);
+      border-left: 2px solid var(--surface1);
+      padding-left: 0.65rem;
+      margin: 0.55rem 0;
+      line-height: 1.7;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .card-link:hover { color: var(--lavender); text-decoration: underline; }
+
+    /* feature cards */
+    .feat-card {
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 3px;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .feat-meta  { font-size: 0.78rem; color: var(--overlay0); margin-bottom: 0.4rem; }
+
+    .feat-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .feat-desc {
+      font-size: 0.88rem;
+      color: var(--subtext1);
+      line-height: 1.8;
+      margin-bottom: 0.55rem;
+    }
+
+    .feat-contrib {
+      font-size: 0.83rem;
+      color: var(--subtext0);
+      border-left: 2px solid;
+      padding-left: 0.65rem;
+      margin: 0.55rem 0;
+      line-height: 1.7;
+    }
+
+    /* data science */
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .ds-card {
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-left: 2px solid var(--mauve);
+      border-radius: 3px;
+      padding: 0.9rem 1rem;
+    }
+
+    .ds-card h4 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--mauve);
+      margin-bottom: 0.35rem;
+    }
+
+    .ds-card p {
+      font-size: 0.85rem;
+      color: var(--subtext0);
+      line-height: 1.7;
+    }
+
+    /* hobbies */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .hobby-card {
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 3px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hobby-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--surface2);
+      font-style: italic;
+    }
+
+    .hobby-label {
+      position: relative;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(24,24,37,.85);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid var(--surface0);
+    }
+
+    /* contact */
+    .contact-grid {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 3px;
+      padding: 0.6rem 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .contact-link:hover { border-color: var(--mauve); color: var(--mauve); }
+
+    /* footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--overlay0);
+      font-size: 0.72rem;
+      border-top: 1px solid var(--surface0);
+    }
+
+    .foot-art {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--surface1);
+      font-size: 0.7rem;
+      line-height: 1.45;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── background ── */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -5%, rgba(203,166,247,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 30% at 100% 80%, rgba(137,180,250,.05) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 25% at 0% 60%, rgba(148,226,213,.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── card hover interactions ── */
+    .tl-card, .feat-card, .skill-cat, .edu-card, .ds-card, .hobby-card, .contact-link {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* projects (sh-blue) */
+    .tl-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(137,180,250,.13), 0 0 0 1px rgba(137,180,250,.25);
+      border-color: rgba(137,180,250,.4) !important;
+    }
+
+    /* research (sh-peach) */
+    .feat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(250,179,135,.13), 0 0 0 1px rgba(250,179,135,.25);
+      border-color: rgba(250,179,135,.4) !important;
+    }
+
+    /* skills (sh-teal) */
+    .skill-cat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(148,226,213,.13), 0 0 0 1px rgba(148,226,213,.25);
+      border-color: rgba(148,226,213,.4) !important;
+    }
+
+    /* education (sh-lav) */
+    .edu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(180,190,254,.13), 0 0 0 1px rgba(180,190,254,.25);
+      border-color: rgba(180,190,254,.4) !important;
+    }
+
+    /* data science (sh-mauve) */
+    .ds-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(203,166,247,.13), 0 0 0 1px rgba(203,166,247,.25);
+      border-color: rgba(203,166,247,.4) !important;
+    }
+
+    /* contact (sh-green) */
+    .contact-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(166,227,161,.13), 0 0 0 1px rgba(166,227,161,.25);
+      border-color: rgba(166,227,161,.4) !important;
+      color: var(--green) !important;
+    }
+
+    /* beyond (sh-pink) */
+    .hobby-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(245,194,231,.13), 0 0 0 1px rgba(245,194,231,.25);
+      border-color: rgba(245,194,231,.4) !important;
+    }
+
+    /* ── tag hover ── */
+    .tag {
+      transition: background 0.15s, transform 0.15s;
+      cursor: default;
+    }
+    .tag:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.15);
+    }
+
+    /* ── pixel icons (inline svg sprites) ── */
+    .pxicon {
+      display: inline-block;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    h2 .pxicon   { width: 0.85em; height: 0.85em; vertical-align: -0.05em; margin-right: 0.35em; }
+    h3 .pxicon   { width: 10px;   height: 10px;   vertical-align: -1px;    margin-right: 5px; }
+    .pxicon-sm   { width: 14px;   height: 14px;   vertical-align: -2px;    margin-right: 0.3em; }
+
+    /* ── vega pixel art sprites ── */
+    .vega-sprites {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0.75rem 0 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .vega-sprite {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      transition: transform 0.2s;
+    }
+
+    .vega-sprite:hover {
+      transform: translateY(-4px) scale(1.15);
+    }
+
+
+    /* ── tech logo icons ── */
+    .tech-ico {
+      width: 13px; height: 13px;
+      vertical-align: -2px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ── responsive */
+    @media (max-width: 580px) {
+      nav a { display: none; }
+      nav a:first-of-type { display: block; }
+      .nav-brand { margin-right: 0; }
+      main { padding: 5rem 1rem 3rem; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- svg sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ico-github"   viewBox="0 0 24 24"><polygon points="23 9 23 15 22 15 22 17 21 17 21 19 20 19 20 20 19 20 19 21 18 21 18 22 16 22 16 23 15 23 15 18 14 18 14 17 15 17 15 16 17 16 17 15 18 15 18 14 19 14 19 9 18 9 18 6 16 6 16 7 15 7 15 8 14 8 14 7 10 7 10 8 9 8 9 7 8 7 8 6 6 6 6 9 5 9 5 14 6 14 6 15 7 15 7 16 9 16 9 18 7 18 7 17 6 17 6 16 4 16 4 17 5 17 5 19 6 19 6 20 9 20 9 23 8 23 8 22 6 22 6 21 5 21 5 20 4 20 4 19 3 19 3 17 2 17 2 15 1 15 1 9 2 9 2 7 3 7 3 5 4 5 4 4 5 4 5 3 7 3 7 2 9 2 9 1 15 1 15 2 17 2 17 3 19 3 19 4 20 4 20 5 21 5 21 7 22 7 22 9 23 9"/></symbol>
+  <symbol id="ico-linkedin" viewBox="0 0 24 24"><path d="m22,2v-1H2v1h-1v20h1v1h20v-1h1V2h-1Zm-9,10v8h-3v-11h3v1h1v-1h4v1h1v10h-3v-8h-3Zm-9-4v-3h3v3h-3Zm3,1v11h-3v-11h3Z"/></symbol>
+</svg>
+
+<nav>
+  <span class="nav-brand">elisa.beninca</span>
+  <a href="#about">about</a>
+  <a href="#education">education</a>
+  <a href="#certifications">certs</a>
+  <a href="#skills">skills</a>
+  <a href="#languages">languages</a>
+  <a href="#projects">projects</a>
+  <a href="#research">research</a>
+  <a href="#data-science">data science</a>
+  <a href="#beyond">beyond</a>
+  <a href="#contact">contact</a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <pre class="hero-ascii">
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣶⡀⠀⠀
+⠀⠀⢠⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣾⠏⠘⠿⣦⣤
+⠀⠀⣾⠉⠻⢶⠶⠛⢻⡇⠀⠀⠀⠘⢻⡦⠀⠀⢰⡾⠃
+⢀⣤⠿⠀⠀⠀⠀⢠⡟⠁⠀⠀⠀⠀⠸⠷⠿⠿⣾⣷⠀
+⢿⣥⣀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠈⠉⣿⣀⣾⠟⠛⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠘⠛⠁⠀⠀⠀⠀⠀⢀⣾⢻⣆⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣾⠃⠀⠙⠛⣿⠇⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣶⡄⠀⠀⢸⣏⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⡷⠟⠛⠻⠿⠀⠀⠀⠀</pre>
+
+    <h1 id="hero-title"><span id="hero-text"></span><span class="cursor">_</span></h1>
+
+    <p class="hero-sub">
+      <span class="hero-prefix">i am a </span><span id="hero-role" class="hero-role"></span>
+    </p>
+
+    <p class="hero-bio">
+      6th semester dsm student with hands-on experience in backend development,
+      geospatial data pipelines, and environmental data analysis.
+      currently building data infrastructure for air quality monitoring at inpe.
+    </p>
+
+    <div class="status-line">
+      <span class="dot"></span>
+      currently: inpe — cams data calibration using ground station measurements
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="sh sh-blue">about</h2>
+    <div class="divider"></div>
+    <p class="about-text">
+      hi, i'm <strong>elisa rachel beninca martins</strong>, from curitiba.
+      i studied computer science at usp for three semesters before joining
+      the dsm program at fatec sjc in 2023.<br><br>
+      i intern at inpe researching calibration methods for air quality data and
+      building an api to expose calibrated outputs. my academic and professional
+      work has been focused on backend engineering and data science applied to environmental problems.
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="sh sh-lav">education</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2018 – 2019</div>
+        <div class="edu-title" style="color:var(--lavender);">delta secondary school</div>
+        <div class="edu-detail">exchange program · delta, bc, canada</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2020 – 2022</div>
+        <div class="edu-title" style="color:var(--blue);">universidade de são paulo</div>
+        <div class="edu-detail">computer science · 3 semesters</div>
+      </div>
+      <div class="edu-card" style="border-color: var(--mauve);">
+        <div class="edu-year">2023 – present</div>
+        <div class="edu-title" style="color:var(--mauve);">fatec são josé dos campos</div>
+        <div class="edu-detail">multiplatform software development · 6th semester</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2 class="sh sh-yellow">certifications</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card" style="border-color: var(--blue); display: flex; align-items: center; gap: 0.75rem;">
+        <img src="imgs/azure.png" alt="Microsoft Certified: Azure Fundamentals" style="flex-shrink:0; width:44px; height:44px; object-fit:contain;">
+        <div>
+          <div class="edu-year">microsoft certified</div>
+          <div class="edu-title" style="color:var(--blue);">azure fundamentals</div>
+          <div class="edu-detail">az-900</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="sh sh-teal">skills</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h3>languages</h3>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/typescript.svg" class="tech-ico" alt="">typescript</span>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/java.svg" class="tech-ico" alt="">java</span>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/dart.svg" class="tech-ico" alt="">dart</span>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/cpp.svg" class="tech-ico" alt="">c / c++</span>
+        <span class="tag t-mauve">sql</span>
+      </div>
+      <div class="skill-cat" style="border-color: var(--peach);">
+        <h3>data &amp; ml</h3>
+        <span class="tag t-yellow">statistics</span>
+        <span class="tag t-yellow">data calibration</span>
+        <span class="tag t-peach">pandas</span>
+        <span class="tag t-peach">numpy</span>
+        <span class="tag t-peach">scikit-learn</span>
+        <span class="tag t-peach">knn</span>
+        <span class="tag t-peach">qgis</span>
+        <span class="tag t-peach">postgis</span>
+        <span class="tag t-peach">geoserver</span>
+
+      </div>
+      <div class="skill-cat">
+        <h3>backend &amp; apis</h3>
+        <span class="tag t-blue">fastapi</span>
+        <span class="tag t-blue">flask</span>
+        <span class="tag t-blue">spring boot</span>
+        <span class="tag t-blue">node.js</span>
+        <span class="tag t-blue">express</span>
+        <span class="tag t-blue">sqlalchemy</span>
+        <span class="tag t-blue">alembic</span>
+        <span class="tag t-blue"><img src="imgs/icons/tech/prisma.svg" class="tech-ico" alt="">prisma</span>
+      </div>
+      <div class="skill-cat">
+        <h3>databases</h3>
+        <span class="tag t-green">postgresql</span>
+        <span class="tag t-green">mysql</span>
+        <span class="tag t-green">mongodb</span>
+        <span class="tag t-green">redis</span>
+      </div>
+      <div class="skill-cat">
+        <h3>frontend &amp; mobile</h3>
+        <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react</span>
+        <span class="tag t-sky"><img src="imgs/icons/tech/vue.svg" class="tech-ico" alt="">vue.js</span>
+        <span class="tag t-sky"><img src="imgs/icons/tech/flutter.svg" class="tech-ico" alt="">flutter</span>
+        <span class="tag t-sky">react native</span>
+        <span class="tag t-sky">websocket</span>
+        <span class="tag t-sky">mqtt</span>
+      </div>
+      <div class="skill-cat">
+        <h3>infra &amp; cloud</h3>
+        <span class="tag t-teal"><img src="imgs/icons/tech/docker.svg" class="tech-ico" alt="">docker</span>
+        <span class="tag t-teal"><img src="imgs/icons/tech/git.svg" class="tech-ico" alt="">git</span>
+        <span class="tag t-teal">linux</span>
+        <span class="tag t-teal">scrum</span>
+        <span class="tag t-lav">azure az-900</span>
+        <span class="tag t-lav">aws</span>
+        <span class="tag t-lav"><img src="imgs/icons/tech/gcp.svg" class="tech-ico" alt="">google cloud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages">
+    <h2 class="sh sh-lav">languages</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <img src="imgs/icons/Brazil.png" alt="brazil flag" class="lang-flag">
+        <div class="edu-year">native</div>
+        <div class="edu-title" style="color:var(--text);">portuguese</div>
+      </div>
+      <div class="edu-card">
+        <img src="imgs/icons/UnitedStatesOfAmerica.png" alt="us flag" class="lang-flag">
+        <div class="edu-year">fluent</div>
+        <div class="edu-title" style="color:var(--blue);">english</div>
+      </div>
+      <div class="edu-card">
+        <img src="imgs/icons/RepublicOfKorea.png" alt="korea flag" class="lang-flag">
+        <div class="edu-year">intermediate</div>
+        <div class="edu-title" style="color:var(--pink);">korean</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="sh sh-blue">academic projects</h2>
+    <div class="divider"></div>
+    <p style="font-size:0.76rem; color:var(--overlay0); margin-bottom:1.5rem;">
+      integrated learning projects (api) · scrum methodology · fatec sjc dsm
+    </p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-card" style="border-left: 2px solid var(--mauve);">
+          <div class="tl-meta">6th semester · 2026-1 · <span style="color:var(--yellow);">in progress</span></div>
+          <div class="tl-title">visiona — asg geospatial analysis</div>
+          <p class="tl-desc">
+            system for environmental, social, and governance (esg) analysis of rural properties
+            in são paulo, integrating geospatial data from sicar, inpe, and icmbio.
+          </p>
+          <div class="tl-contrib">
+            geospatial data pipeline · postgis + geoserver integration · fastapi + alembic backend
+          </div>
+          <div>
+            <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
+            <span class="tag t-mauve">fastapi</span>
+            <span class="tag t-green">postgresql</span>
+            <span class="tag t-green">postgis</span>
+            <span class="tag t-peach">geoserver</span>
+
+            <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react</span>
+            <span class="tag t-blue">alembic</span>
+          </div>
+          <a class="card-link" href="https://github.com/Code-Nine-FTC/API-2026.1" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta">5th semester · 2025-2</div>
+          <div class="tl-title">military warehouse management — exército de caçapava</div>
+          <p class="tl-desc">
+            mobile application for full inventory management of the caçapava military garrison,
+            including stock control, internal transfers, purchase orders, and official pdf reports.
+          </p>
+          <div class="tl-contrib">
+            procurement notes module · pdf report generation for institutional use
+          </div>
+          <div>
+            <span class="tag t-sky"><img src="imgs/icons/tech/flutter.svg" class="tech-ico" alt="">flutter</span>
+            <span class="tag t-sky"><img src="imgs/icons/tech/dart.svg" class="tech-ico" alt="">dart</span>
+            <span class="tag t-blue"><img src="imgs/icons/tech/java.svg" class="tech-ico" alt="">java</span>
+            <span class="tag t-blue">spring boot</span>
+            <span class="tag t-green">postgresql</span>
+            <span class="tag t-teal">jwt</span>
+          </div>
+          <a class="card-link" href="https://github.com/Code-Nine-FTC/API-2025.2" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card" style="border-left: 2px solid var(--lavender);">
+          <div class="tl-meta">4th semester · 2025-1 · <span style="color:var(--pink);">personal project</span></div>
+          <div class="tl-title">vega — astronomy observer app</div>
+          <p class="tl-desc">
+            mobile app for celestial body observation. uses real-time compass and altitude tracking
+            to locate planets, stars and satellites in the sky. shows currently visible bodies,
+            astronomical events calendar, and observer's journal.
+            all visual assets designed from scratch in pixel art.
+          </p>
+          <div class="tl-contrib">
+            sole developer &amp; pixel artist · astronomy engine integration for real-time body positions ·
+            animated pixel art compass &amp; thermometer · spritesheet-based animations
+          </div>
+          <div class="vega-sprites" aria-hidden="true">
+            <img src="imgs/vega/saturn.png"  alt="saturn"  class="vega-sprite">
+            <img src="imgs/vega/jupiter.png" alt="jupiter" class="vega-sprite">
+            <img src="imgs/vega/mars.png"    alt="mars"    class="vega-sprite">
+            <img src="imgs/vega/moon.png"    alt="moon"    class="vega-sprite">
+            <img src="imgs/vega/star.png"    alt="star"    class="vega-sprite">
+          </div>
+          <div style="margin-top:0.6rem;">
+            <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react native</span>
+            <span class="tag t-sky">expo</span>
+            <span class="tag t-blue"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
+            <span class="tag t-pink">pixel art</span>
+            <span class="tag t-pink">aseprite</span>
+            <span class="tag t-lav">astronomy engine</span>
+            <span class="tag t-teal">skia</span>
+            <span class="tag t-peach">firebase</span>
+          </div>
+          <a class="card-link" href="https://github.com/elisarachel/vega" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta">4th semester · 2025-1</div>
+          <div class="tl-title">environmental iot alert system</div>
+          <p class="tl-desc">
+            real-time environmental monitoring with physical sensors (rain, humidity, temperature).
+            publisher-subscriber architecture with mqtt and interactive react dashboard.
+          </p>
+          <div class="tl-contrib">
+            crud endpoints for sensors, alerts, and users · iot-backend integration with async fastapi
+          </div>
+          <div>
+            <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
+            <span class="tag t-mauve">fastapi</span>
+            <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react</span>
+            <span class="tag t-peach">mqtt</span>
+            <span class="tag t-teal"><img src="imgs/icons/tech/docker.svg" class="tech-ico" alt="">docker</span>
+            <span class="tag t-blue"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
+          </div>
+          <a class="card-link" href="https://github.com/Code-Nine-FTC/API-2025.1" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta">3rd semester · 2024-2</div>
+          <div class="tl-title">transparency portal — fapg</div>
+          <p class="tl-desc">
+            public transparency portal for a research foundation (fapg), with administrative
+            dashboard, project registry, and public data access.
+          </p>
+          <div class="tl-contrib">
+            project crud and search · dashboard export to pdf and excel · frontend-backend integration
+          </div>
+          <div>
+            <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react</span>
+            <span class="tag t-blue"><img src="imgs/icons/tech/java.svg" class="tech-ico" alt="">java</span>
+            <span class="tag t-blue">spring</span>
+            <span class="tag t-green">mysql</span>
+            <span class="tag t-teal">jwt</span>
+            <span class="tag t-mauve">axios</span>
+          </div>
+          <a class="card-link" href="https://github.com/Sync-FATEC/API-2024.2-3SEM" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta">2nd semester · 2024-1</div>
+          <div class="tl-title">interactive helpdesk</div>
+          <p class="tl-desc">
+            ticket management system with real-time chat, jwt authentication, and role-based
+            access control (user, technician, admin).
+          </p>
+          <div class="tl-contrib">
+            real-time chat with websocket · database modeling and backend integration
+          </div>
+          <div>
+            <span class="tag t-blue">node.js</span>
+            <span class="tag t-blue">express</span>
+            <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react</span>
+            <span class="tag t-mauve"><img src="imgs/icons/tech/typescript.svg" class="tech-ico" alt="">typescript</span>
+            <span class="tag t-peach">websocket</span>
+            <span class="tag t-teal">jwt</span>
+            <span class="tag t-green">mysql</span>
+          </div>
+          <a class="card-link" href="https://github.com/TeamHiveAPI/API-2024.01" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-meta">1st semester · 2023-2</div>
+          <div class="tl-title">chronic kidney disease in children — informational site</div>
+          <p class="tl-desc">
+            web platform built in collaboration with mothers of children with chronic kidney
+            disease, focused on accessibility and clear health information.
+          </p>
+          <div class="tl-contrib">
+            database modeling · flask backend integration
+          </div>
+          <div>
+            <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
+            <span class="tag t-mauve">flask</span>
+            <span class="tag t-green">mysql</span>
+            <span class="tag t-sky">html</span>
+            <span class="tag t-sky">css</span>
+          </div>
+          <a class="card-link" href="https://github.com/TeamHiveAPI/API-2023.2" target="_blank">↗ github</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH & EXPERIENCE -->
+  <section id="research">
+    <h2 class="sh sh-peach">research &amp; experience</h2>
+    <div class="divider"></div>
+
+    <div class="feat-card" style="border-left: 2px solid var(--peach);">
+      <div class="feat-meta">jan 2025 → present · internship</div>
+      <h3 style="color: var(--peach);">inpe — national institute for space research</h3>
+      <p class="feat-desc">
+        research on calibration methods for air quality monitoring data, using ground
+        station measurements to calibrate cams (copernicus atmosphere monitoring service)
+        model outputs. developed an api to provide access to calibrated data.
+      </p>
+      <div class="feat-contrib" style="border-left-color: var(--peach);">
+        comparative study of calibration approaches for cams data ·
+        api development for calibrated data access · data cleaning and analysis routines
+      </div>
+      <div>
+        <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
+        <span class="tag t-mauve">flask</span>
+        <span class="tag t-teal"><img src="imgs/icons/tech/docker.svg" class="tech-ico" alt="">docker</span>
+        <span class="tag t-green">postgresql</span>
+        <span class="tag t-peach">qgis</span>
+        <span class="tag t-peach">cams</span>
+        <span class="tag t-peach">machine learning</span>
+      </div>
+    </div>
+
+    <div class="feat-card" style="border-left: 2px solid var(--teal);">
+      <div class="feat-meta">2024-2 · undergraduate research · fatec sjc</div>
+      <h3 style="color: var(--teal);">air quality classification via image processing</h3>
+      <p class="feat-desc">
+        research on air quality monitoring using real environmental data from the cams dataset.
+        developed algorithms to process atmospheric pollutants (co, o₃, pm10, pm2.5),
+        applied knn for classification, and used gis tools for geospatial visualization.
+      </p>
+      <div class="feat-contrib" style="border-left-color: var(--teal);">
+        advisor: prof. dr. fabrício g. m. de carvalho ·
+        digital image processing and pattern recognition applied to air quality
+      </div>
+      <div>
+        <span class="tag t-teal">knn</span>
+        <span class="tag t-teal">machine learning</span>
+        <span class="tag t-peach">qgis</span>
+        <span class="tag t-peach">gis</span>
+        <span class="tag t-green">mysql</span>
+        <span class="tag t-blue"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
+        <span class="tag t-sky">cams data store</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA SCIENCE -->
+  <section id="data-science">
+    <h2 class="sh sh-mauve">data science</h2>
+    <div class="divider"></div>
+    <div class="ds-grid">
+      <div class="ds-card">
+        <h4>environmental data</h4>
+        <p>atmospheric pollutants, geospatial analysis (qgis, postgis, geoserver), and
+        heterogeneous data pipelines at inpe and the visiona project.</p>
+      </div>
+      <div class="ds-card" style="border-left-color: var(--blue);">
+        <h4 style="color:var(--blue);">machine learning</h4>
+        <p>air quality classification with knn · ml integration in microservices at inpe · ml service in api 5.</p>
+      </div>
+      <div class="ds-card" style="border-left-color: var(--green);">
+        <h4 style="color:var(--green);">data engineering</h4>
+        <p>sqlalchemy + alembic + postgresql · api design for data access · data cleaning and analysis routines.</p>
+      </div>
+      <div class="ds-card" style="border-left-color: var(--peach);">
+        <h4 style="color:var(--peach);">visualization &amp; geo</h4>
+        <p>interactive dashboards with react · geospatial maps with qgis and geoserver ·
+        pdf report generation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEYOND CODE -->
+  <section id="beyond">
+    <h2 class="sh sh-pink">beyond code</h2>
+    <div class="divider"></div>
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <div class="hobby-photo-placeholder">[ photo ]</div>
+        <span class="hobby-label">crochet</span>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-photo-placeholder">[ photo ]</div>
+        <span class="hobby-label">guitar</span>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-photo-placeholder">[ photo ]</div>
+        <span class="hobby-label">pole dance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="sh sh-green">contact</h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <a class="contact-link" href="https://github.com/elisarachel" target="_blank">
+        <svg class="pxicon pxicon-sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-github"/></svg>github / elisarachel
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/elisa-beninca-704566292/" target="_blank">
+        <svg class="pxicon pxicon-sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-linkedin"/></svg>linkedin / elisa-beninca
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-art">
+  ⠀Ƹ̵̡Ӝ̵̨̄Ʒ
+  </div>
+  ra1461392321002 · fatec sjc · dsm · 2026
+</footer>
+
+<script>
+  /* ── scatter particle background ── */
+  const canvas = document.getElementById('bg-canvas');
+  const ctx    = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const PALETTE = [
+    [203,166,247], // mauve
+    [137,180,250], // blue
+    [148,226,213], // teal
+    [250,179,135], // peach
+    [166,227,161], // green
+    [180,190,254], // lavender
+    [245,194,231], // pink
+  ];
+
+  const N = 70;
+  const dots = Array.from({ length: N }, () => {
+    const [r,g,b] = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    return {
+      x:     Math.random() * window.innerWidth,
+      y:     Math.random() * window.innerHeight,
+      r:     Math.random() * 1.2 + 0.4,
+      vx:    (Math.random() - 0.5) * 0.12,
+      vy:    (Math.random() - 0.5) * 0.12,
+      r_rgb: r, g_rgb: g, b_rgb: b,
+      base:  Math.random() * 0.18 + 0.04,
+      phase: Math.random() * Math.PI * 2,
+      freq:  Math.random() * 0.008 + 0.003,
+    };
+  });
+
+  /* mouse-repel */
+  const mouse = { x: -9999, y: -9999 };
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const d of dots) {
+      d.phase += d.freq;
+
+      /* subtle repulsion from cursor */
+      const dx = d.x - mouse.x, dy = d.y - mouse.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 90) {
+        const force = (90 - dist) / 90 * 0.35;
+        d.vx += (dx / dist) * force;
+        d.vy += (dy / dist) * force;
+      }
+
+      /* dampen so they don't fly off */
+      d.vx *= 0.98; d.vy *= 0.98;
+
+      d.x += d.vx; d.y += d.vy;
+
+      /* wrap */
+      if (d.x < -4) d.x = canvas.width  + 4;
+      if (d.x > canvas.width  + 4) d.x = -4;
+      if (d.y < -4) d.y = canvas.height + 4;
+      if (d.y > canvas.height + 4) d.y = -4;
+
+      const alpha = d.base + Math.sin(d.phase) * 0.08;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${d.r_rgb},${d.g_rgb},${d.b_rgb},${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  tick();
+
+  /* ── typing: name ── */
+  (function () {
+    const textEl = document.getElementById('hero-text');
+    if (!textEl) return;
+    const full = 'elisa beninca';
+    let i = 0;
+    function type() {
+      textEl.textContent = full.slice(0, i);
+      if (i <= full.length) { i++; setTimeout(type, i === 1 ? 500 : 65 + Math.random() * 45); }
+    }
+    setTimeout(type, 250);
+  })();
+
+  /* ── cycling roles ── */
+  (function () {
+    const el = document.getElementById('hero-role');
+    if (!el) return;
+    const roles = [
+      'software developer',
+      'data engineering intern @ inpe',
+      'air quality researcher',
+      'backend engineer',
+      'dsm fatec sjc student',
+    ];
+    let ri = 0, ci = 0, deleting = false;
+    function tick() {
+      const cur = roles[ri];
+      if (!deleting) {
+        el.textContent = cur.slice(0, ci + 1);
+        ci++;
+        if (ci === cur.length) { deleting = true; setTimeout(tick, 1800); return; }
+        setTimeout(tick, 60 + Math.random() * 35);
+      } else {
+        el.textContent = cur.slice(0, ci - 1);
+        ci--;
+        if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 300); return; }
+        setTimeout(tick, 28 + Math.random() * 18);
+      }
+    }
+    setTimeout(tick, 1400);
+  })();
+
+  /* ── active nav ── */
+  (function () {
+    const links = document.querySelectorAll('nav a[href^="#"]');
+    const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.remove('active'));
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => obs.observe(s));
+  })();
+</script>
+</body>
+</html>
