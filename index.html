@@ -358,14 +358,14 @@
 
     .tl-desc {
       font-size: 0.88rem;
-      color: var(--subtext1);
+      color: var(--subtext0);
       line-height: 1.75;
       margin-bottom: 0.55rem;
     }
 
     .tl-contrib {
       font-size: 0.83rem;
-      color: var(--subtext0);
+      color: var(--overlay1);
       border-left: 2px solid var(--surface1);
       padding-left: 0.65rem;
       margin: 0.55rem 0;
@@ -401,14 +401,14 @@
 
     .feat-desc {
       font-size: 0.88rem;
-      color: var(--subtext1);
+      color: var(--subtext0);
       line-height: 1.8;
       margin-bottom: 0.55rem;
     }
 
     .feat-contrib {
       font-size: 0.83rem;
-      color: var(--subtext0);
+      color: var(--overlay1);
       border-left: 2px solid;
       padding-left: 0.65rem;
       margin: 0.55rem 0;
@@ -416,74 +416,6 @@
     }
 
     /* data science */
-    .ds-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.65rem;
-    }
-
-    .ds-card {
-      background: var(--mantle);
-      border: 1px solid var(--surface0);
-      border-left: 2px solid var(--mauve);
-      border-radius: 3px;
-      padding: 0.9rem 1rem;
-    }
-
-    .ds-card h4 {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--mauve);
-      margin-bottom: 0.35rem;
-    }
-
-    .ds-card p {
-      font-size: 0.85rem;
-      color: var(--subtext0);
-      line-height: 1.7;
-    }
-
-    /* hobbies */
-    .hobbies-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 0.65rem;
-    }
-
-    .hobby-card {
-      background: var(--mantle);
-      border: 1px solid var(--surface0);
-      border-radius: 3px;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 1rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hobby-photo-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      color: var(--surface2);
-      font-style: italic;
-    }
-
-    .hobby-label {
-      position: relative;
-      font-size: 0.83rem;
-      color: var(--text);
-      background: rgba(24,24,37,.85);
-      padding: 0.25rem 0.6rem;
-      border-radius: 2px;
-      border: 1px solid var(--surface0);
-    }
 
     /* contact */
     .contact-grid {
@@ -546,7 +478,7 @@
     }
 
     /* ── card hover interactions ── */
-    .tl-card, .feat-card, .skill-cat, .edu-card, .ds-card, .hobby-card, .contact-link {
+    .tl-card, .feat-card, .skill-cat, .edu-card, .contact-link {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       position: relative;
       overflow: hidden;
@@ -580,26 +512,12 @@
       border-color: rgba(180,190,254,.4) !important;
     }
 
-    /* data science (sh-mauve) */
-    .ds-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(203,166,247,.13), 0 0 0 1px rgba(203,166,247,.25);
-      border-color: rgba(203,166,247,.4) !important;
-    }
-
     /* contact (sh-green) */
     .contact-link:hover {
       transform: translateY(-3px);
       box-shadow: 0 6px 20px rgba(166,227,161,.13), 0 0 0 1px rgba(166,227,161,.25);
       border-color: rgba(166,227,161,.4) !important;
       color: var(--green) !important;
-    }
-
-    /* beyond (sh-pink) */
-    .hobby-card:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 8px 24px rgba(245,194,231,.13), 0 0 0 1px rgba(245,194,231,.25);
-      border-color: rgba(245,194,231,.4) !important;
     }
 
     /* ── tag hover ── */
@@ -682,8 +600,6 @@
   <a href="#languages">languages</a>
   <a href="#projects">projects</a>
   <a href="#research">research</a>
-  <a href="#data-science">data science</a>
-  <a href="#beyond">beyond</a>
   <a href="#contact">contact</a>
 </nav>
 
@@ -1101,52 +1017,6 @@
         <span class="tag t-green">mysql</span>
         <span class="tag t-blue"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
         <span class="tag t-sky">cams data store</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- DATA SCIENCE -->
-  <section id="data-science">
-    <h2 class="sh sh-mauve">data science</h2>
-    <div class="divider"></div>
-    <div class="ds-grid">
-      <div class="ds-card">
-        <h4>environmental data</h4>
-        <p>atmospheric pollutants, geospatial analysis (qgis, postgis, geoserver), and
-        heterogeneous data pipelines at inpe and the visiona project.</p>
-      </div>
-      <div class="ds-card" style="border-left-color: var(--blue);">
-        <h4 style="color:var(--blue);">machine learning</h4>
-        <p>air quality classification with knn · ml integration in microservices at inpe · ml service in api 5.</p>
-      </div>
-      <div class="ds-card" style="border-left-color: var(--green);">
-        <h4 style="color:var(--green);">data engineering</h4>
-        <p>sqlalchemy + alembic + postgresql · api design for data access · data cleaning and analysis routines.</p>
-      </div>
-      <div class="ds-card" style="border-left-color: var(--peach);">
-        <h4 style="color:var(--peach);">visualization &amp; geo</h4>
-        <p>interactive dashboards with react · geospatial maps with qgis and geoserver ·
-        pdf report generation.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BEYOND CODE -->
-  <section id="beyond">
-    <h2 class="sh sh-pink">beyond code</h2>
-    <div class="divider"></div>
-    <div class="hobbies-grid">
-      <div class="hobby-card">
-        <div class="hobby-photo-placeholder">[ photo ]</div>
-        <span class="hobby-label">crochet</span>
-      </div>
-      <div class="hobby-card">
-        <div class="hobby-photo-placeholder">[ photo ]</div>
-        <span class="hobby-label">guitar</span>
-      </div>
-      <div class="hobby-card">
-        <div class="hobby-photo-placeholder">[ photo ]</div>
-        <span class="hobby-label">pole dance</span>
       </div>
     </div>
   </section>
