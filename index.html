@@ -42,13 +42,13 @@
       --mantle:    #181825;
       --crust:     #11111b;
       --text:      #cdd6f4;
-      --subtext0:  #a6adc8;
-      --subtext1:  #bac2de;
+      --subtext0:  #bac2de;
+      --subtext1:  #cdd6f4;
       --surface0:  #313244;
       --surface1:  #45475a;
       --surface2:  #585b70;
-      --overlay0:  #6c7086;
-      --overlay1:  #7f849c;
+      --overlay0:  #a6adc8;
+      --overlay1:  #bac2de;
       --rosewater: #f5e0dc;
       --flamingo:  #f2cdcd;
       --pink:      #f5c2e7;
@@ -142,6 +142,37 @@
       user-select: none;
     }
 
+    .hero-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto 1.75rem;
+      font-family: 'Dank Mono', monospace;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      user-select: none;
+      gap: 0;
+    }
+
+    .hero-frame-line {
+      white-space: pre;
+      display: block;
+    }
+
+    .hero-frame .fc { color: var(--mauve); }
+    .hero-frame .fh { color: var(--pink); }
+    .hero-frame .fs { color: var(--overlay0); }
+
+    .hero-avatar {
+      display: block;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--surface1);
+    }
+
+
     .hero h1 {
       font-family: 'Kiwi Soda', monospace;
       font-weight: 400;
@@ -234,17 +265,6 @@
       margin-bottom: 1.75rem;
     }
 
-    /* about */
-    .about-text {
-      color: var(--subtext1);
-      font-size: 0.92rem;
-      line-height: 1.9;
-      max-width: 780px;
-      text-align: justify;
-    }
-
-    .about-text strong { color: var(--text); font-weight: 700; }
-
     /* education */
     .edu-grid {
       display: grid;
@@ -259,11 +279,29 @@
       padding: 0.9rem 1rem;
     }
 
-    .edu-year   { font-size: 0.78rem; color: var(--overlay0); margin-bottom: 0.25rem; }
-    .edu-title  { font-size: 0.9rem; }
-    .edu-detail { font-size: 0.8rem; color: var(--subtext0); margin-top: 0.15rem; }
+    .edu-year   { font-size: 0.78rem; color: var(--subtext0); margin-bottom: 0.25rem; }
+    .edu-title  { font-size: 0.9rem; color: var(--text); }
+    .edu-detail { font-size: 0.8rem; color: var(--subtext1); margin-top: 0.15rem; }
 
     .lang-flag  { width: 24px; height: 16px; object-fit: cover; image-rendering: pixelated; margin-bottom: 0.4rem; }
+
+    .lang-bar-wrap {
+      margin-top: 0.45rem;
+      background: var(--surface0);
+      border-radius: 2px;
+      height: 4px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .lang-bar {
+      height: 100%;
+      border-radius: 2px;
+    }
+    .lang-note {
+      font-size: 0.72rem;
+      color: var(--subtext1);
+      margin-top: 0.3rem;
+    }
 
     /* tags */
     .tag {
@@ -348,7 +386,7 @@
 
     .tl-card:hover { border-color: var(--surface1); }
 
-    .tl-meta  { font-size: 0.78rem; color: var(--overlay0); margin-bottom: 0.3rem; }
+    .tl-meta  { font-size: 0.78rem; color: var(--subtext0); margin-bottom: 0.3rem; }
     .tl-title {
       font-size: 0.98rem;
       font-weight: 700;
@@ -358,18 +396,33 @@
 
     .tl-desc {
       font-size: 0.88rem;
-      color: var(--subtext0);
+      color: var(--subtext1);
       line-height: 1.75;
       margin-bottom: 0.55rem;
     }
 
     .tl-contrib {
-      font-size: 0.83rem;
-      color: var(--overlay1);
-      border-left: 2px solid var(--surface1);
-      padding-left: 0.65rem;
-      margin: 0.55rem 0;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: rgba(203,166,247,.06);
+      border: 1px solid rgba(203,166,247,.2);
+      border-left: 3px solid var(--mauve);
+      border-radius: 0 2px 2px 0;
+      padding: 0.4rem 0.7rem;
+      margin: 0.6rem 0;
       line-height: 1.7;
+    }
+
+    .tl-contrib::before {
+      content: 'my contribution · ';
+      font-family: 'Dogica Pixel', monospace;
+      font-size: 0.44rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      display: block;
+      margin-bottom: 0.25rem;
+      -webkit-font-smoothing: none;
     }
 
     .card-link {
@@ -391,7 +444,7 @@
       margin-bottom: 1rem;
     }
 
-    .feat-meta  { font-size: 0.78rem; color: var(--overlay0); margin-bottom: 0.4rem; }
+    .feat-meta  { font-size: 0.78rem; color: var(--subtext0); margin-bottom: 0.4rem; }
 
     .feat-card h3 {
       font-size: 0.95rem;
@@ -401,18 +454,33 @@
 
     .feat-desc {
       font-size: 0.88rem;
-      color: var(--subtext0);
+      color: var(--subtext1);
       line-height: 1.8;
       margin-bottom: 0.55rem;
     }
 
     .feat-contrib {
-      font-size: 0.83rem;
-      color: var(--overlay1);
-      border-left: 2px solid;
-      padding-left: 0.65rem;
-      margin: 0.55rem 0;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: rgba(250,179,135,.06);
+      border: 1px solid rgba(250,179,135,.2);
+      border-left: 3px solid var(--peach);
+      border-radius: 0 2px 2px 0;
+      padding: 0.4rem 0.7rem;
+      margin: 0.6rem 0;
       line-height: 1.7;
+    }
+
+    .feat-contrib::before {
+      content: 'my contribution · ';
+      font-family: 'Dogica Pixel', monospace;
+      font-size: 0.44rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--peach);
+      display: block;
+      margin-bottom: 0.25rem;
+      -webkit-font-smoothing: none;
     }
 
     /* data science */
@@ -593,13 +661,9 @@
 
 <nav>
   <span class="nav-brand">elisa.beninca</span>
-  <a href="#about">about</a>
-  <a href="#education">education</a>
-  <a href="#certifications">certs</a>
-  <a href="#skills">skills</a>
-  <a href="#languages">languages</a>
+  <a href="#knowledge">knowledge</a>
   <a href="#projects">projects</a>
-  <a href="#research">research</a>
+  <a href="#experience">experience</a>
   <a href="#contact">contact</a>
 </nav>
 
@@ -607,17 +671,17 @@
 
   <!-- HERO -->
   <section class="hero" id="home">
-    <pre class="hero-ascii">
-  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣶⡀⠀⠀
-⠀⠀⢠⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣾⠏⠘⠿⣦⣤
-⠀⠀⣾⠉⠻⢶⠶⠛⢻⡇⠀⠀⠀⠘⢻⡦⠀⠀⢰⡾⠃
-⢀⣤⠿⠀⠀⠀⠀⢠⡟⠁⠀⠀⠀⠀⠸⠷⠿⠿⣾⣷⠀
-⢿⣥⣀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠈⠉⣿⣀⣾⠟⠛⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠘⠛⠁⠀⠀⠀⠀⠀⢀⣾⢻⣆⡀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣾⠃⠀⠙⠛⣿⠇⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣶⡄⠀⠀⢸⣏⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⡷⠟⠛⠻⠿⠀⠀⠀⠀</pre>
+    <div class="hero-frame">
+      <span class="hero-frame-line"><span class="fh">♡</span> <span class="fc">・゜゜・</span> <span class="fh">✦</span> <span class="fc">・゜゜・</span> <span class="fh">♡</span></span>
+      <span class="hero-frame-line"><span class="fs">╭</span><span class="fh">♡</span><span class="fs">───────────────</span><span class="fh">♡</span><span class="fs">╮</span></span>
+      <div style="display:flex; align-items:stretch; gap:0;">
+        <span style="color:var(--overlay0); display:flex; align-items:center; padding: 0 3px; letter-spacing:-1px; font-size:0.85rem;">│<br>│<br>│<br>│<br>│<br>│<br>│<br>│<br>│</span>
+        <img src="imgs/7527b86a-17ce-49e5-b768-c8b650d5b59f.jpeg" alt="elisa beninca" class="hero-avatar">
+        <span style="color:var(--overlay0); display:flex; align-items:center; padding: 0 3px; letter-spacing:-1px; font-size:0.85rem;">│<br>│<br>│<br>│<br>│<br>│<br>│<br>│<br>│</span>
+      </div>
+      <span class="hero-frame-line"><span class="fs">╰</span><span class="fh">♡</span><span class="fs">───────────────</span><span class="fh">♡</span><span class="fs">╯</span></span>
+      <span class="hero-frame-line"><span class="fc">･ ｡ﾟ☆</span><span class="fh">: *.☽ .*</span><span class="fc"> :☆ﾟ. </span></span>
+    </div>
 
     <h1 id="hero-title"><span id="hero-text"></span><span class="cursor">_</span></h1>
 
@@ -626,7 +690,7 @@
     </p>
 
     <p class="hero-bio">
-      6th semester dsm student with hands-on experience in backend development,
+      6th semester dsm student with hands-on experience in full-stack development,
       geospatial data pipelines, and environmental data analysis.
       currently building data infrastructure for air quality monitoring at inpe.
     </p>
@@ -637,25 +701,13 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2 class="sh sh-blue">about</h2>
+  <!-- KNOWLEDGE -->
+  <section id="knowledge">
+    <h2 class="sh sh-lav">knowledge</h2>
     <div class="divider"></div>
-    <p class="about-text">
-      hi, i'm <strong>elisa rachel beninca martins</strong>, from curitiba.
-      i studied computer science at usp for three semesters before joining
-      the dsm program at fatec sjc in 2023.<br><br>
-      i intern at inpe researching calibration methods for air quality data and
-      building an api to expose calibrated outputs. my academic and professional
-      work has been focused on backend engineering and data science applied to environmental problems.
-    </p>
-  </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <h2 class="sh sh-lav">education</h2>
-    <div class="divider"></div>
-    <div class="edu-grid">
+    <p class="sh sh-blue" style="margin-bottom:0.75rem; margin-top:0;">education</p>
+    <div class="edu-grid" style="margin-bottom:1.75rem;">
       <div class="edu-card">
         <div class="edu-year">2018 – 2019</div>
         <div class="edu-title" style="color:var(--lavender);">delta secondary school</div>
@@ -672,13 +724,9 @@
         <div class="edu-detail">multiplatform software development · 6th semester</div>
       </div>
     </div>
-  </section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <h2 class="sh sh-yellow">certifications</h2>
-    <div class="divider"></div>
-    <div class="edu-grid">
+    <p class="sh sh-yellow" style="margin-bottom:0.75rem;">certifications</p>
+    <div class="edu-grid" style="margin-bottom:1.75rem;">
       <div class="edu-card" style="border-color: var(--blue); display: flex; align-items: center; gap: 0.75rem;">
         <img src="imgs/azure.png" alt="Microsoft Certified: Azure Fundamentals" style="flex-shrink:0; width:44px; height:44px; object-fit:contain;">
         <div>
@@ -688,95 +736,25 @@
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2 class="sh sh-teal">skills</h2>
-    <div class="divider"></div>
-    <div class="skills-grid">
-      <div class="skill-cat">
-        <h3>languages</h3>
-        <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
-        <span class="tag t-mauve"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
-        <span class="tag t-mauve"><img src="imgs/icons/tech/typescript.svg" class="tech-ico" alt="">typescript</span>
-        <span class="tag t-mauve"><img src="imgs/icons/tech/java.svg" class="tech-ico" alt="">java</span>
-        <span class="tag t-mauve"><img src="imgs/icons/tech/dart.svg" class="tech-ico" alt="">dart</span>
-        <span class="tag t-mauve"><img src="imgs/icons/tech/cpp.svg" class="tech-ico" alt="">c / c++</span>
-        <span class="tag t-mauve">sql</span>
-      </div>
-      <div class="skill-cat" style="border-color: var(--peach);">
-        <h3>data &amp; ml</h3>
-        <span class="tag t-yellow">statistics</span>
-        <span class="tag t-yellow">data calibration</span>
-        <span class="tag t-peach">pandas</span>
-        <span class="tag t-peach">numpy</span>
-        <span class="tag t-peach">scikit-learn</span>
-        <span class="tag t-peach">knn</span>
-        <span class="tag t-peach">qgis</span>
-        <span class="tag t-peach">postgis</span>
-        <span class="tag t-peach">geoserver</span>
-
-      </div>
-      <div class="skill-cat">
-        <h3>backend &amp; apis</h3>
-        <span class="tag t-blue">fastapi</span>
-        <span class="tag t-blue">flask</span>
-        <span class="tag t-blue">spring boot</span>
-        <span class="tag t-blue">node.js</span>
-        <span class="tag t-blue">express</span>
-        <span class="tag t-blue">sqlalchemy</span>
-        <span class="tag t-blue">alembic</span>
-        <span class="tag t-blue"><img src="imgs/icons/tech/prisma.svg" class="tech-ico" alt="">prisma</span>
-      </div>
-      <div class="skill-cat">
-        <h3>databases</h3>
-        <span class="tag t-green">postgresql</span>
-        <span class="tag t-green">mysql</span>
-        <span class="tag t-green">mongodb</span>
-        <span class="tag t-green">redis</span>
-      </div>
-      <div class="skill-cat">
-        <h3>frontend &amp; mobile</h3>
-        <span class="tag t-sky"><img src="imgs/icons/tech/react.svg" class="tech-ico" alt="">react</span>
-        <span class="tag t-sky"><img src="imgs/icons/tech/vue.svg" class="tech-ico" alt="">vue.js</span>
-        <span class="tag t-sky"><img src="imgs/icons/tech/flutter.svg" class="tech-ico" alt="">flutter</span>
-        <span class="tag t-sky">react native</span>
-        <span class="tag t-sky">websocket</span>
-        <span class="tag t-sky">mqtt</span>
-      </div>
-      <div class="skill-cat">
-        <h3>infra &amp; cloud</h3>
-        <span class="tag t-teal"><img src="imgs/icons/tech/docker.svg" class="tech-ico" alt="">docker</span>
-        <span class="tag t-teal"><img src="imgs/icons/tech/git.svg" class="tech-ico" alt="">git</span>
-        <span class="tag t-teal">linux</span>
-        <span class="tag t-teal">scrum</span>
-        <span class="tag t-lav">azure az-900</span>
-        <span class="tag t-lav">aws</span>
-        <span class="tag t-lav"><img src="imgs/icons/tech/gcp.svg" class="tech-ico" alt="">google cloud</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- LANGUAGES -->
-  <section id="languages">
-    <h2 class="sh sh-lav">languages</h2>
-    <div class="divider"></div>
+    <p class="sh sh-pink" style="margin-bottom:0.75rem;">languages</p>
     <div class="edu-grid">
       <div class="edu-card">
         <img src="imgs/icons/Brazil.png" alt="brazil flag" class="lang-flag">
-        <div class="edu-year">native</div>
+        <div class="edu-year">native · c2</div>
         <div class="edu-title" style="color:var(--text);">portuguese</div>
       </div>
       <div class="edu-card">
         <img src="imgs/icons/UnitedStatesOfAmerica.png" alt="us flag" class="lang-flag">
-        <div class="edu-year">fluent</div>
+        <div class="edu-year">fluent · c1</div>
         <div class="edu-title" style="color:var(--blue);">english</div>
+        <div class="edu-detail">exchange program in canada (2018–2019)</div>
       </div>
       <div class="edu-card">
         <img src="imgs/icons/RepublicOfKorea.png" alt="korea flag" class="lang-flag">
-        <div class="edu-year">intermediate</div>
+        <div class="edu-year">beginner · a2</div>
         <div class="edu-title" style="color:var(--pink);">korean</div>
+        <div class="edu-detail">korean education center in são paulo · level 1-1</div>
       </div>
     </div>
   </section>
@@ -785,7 +763,7 @@
   <section id="projects">
     <h2 class="sh sh-blue">academic projects</h2>
     <div class="divider"></div>
-    <p style="font-size:0.76rem; color:var(--overlay0); margin-bottom:1.5rem;">
+    <p style="font-size:0.76rem; color:var(--subtext0); margin-bottom:1.5rem;">
       integrated learning projects (api) · scrum methodology · fatec sjc dsm
     </p>
 
@@ -881,9 +859,10 @@
           <p class="tl-desc">
             real-time environmental monitoring with physical sensors (rain, humidity, temperature).
             publisher-subscriber architecture with mqtt and interactive react dashboard.
+            deployed on aws ec2 with linux server configuration.
           </p>
           <div class="tl-contrib">
-            crud endpoints for sensors, alerts, and users · iot-backend integration with async fastapi
+            crud endpoints for sensors, alerts, and users · iot-backend integration with async fastapi · aws ec2 deploy and linux server setup
           </div>
           <div>
             <span class="tag t-mauve"><img src="imgs/icons/tech/python.svg" class="tech-ico" alt="">python</span>
@@ -892,6 +871,8 @@
             <span class="tag t-peach">mqtt</span>
             <span class="tag t-teal"><img src="imgs/icons/tech/docker.svg" class="tech-ico" alt="">docker</span>
             <span class="tag t-blue"><img src="imgs/icons/tech/javascript.svg" class="tech-ico" alt="">javascript</span>
+            <span class="tag t-lav">aws ec2</span>
+            <span class="tag t-teal">linux</span>
           </div>
           <a class="card-link" href="https://github.com/Code-Nine-FTC/API-2025.1" target="_blank">↗ github</a>
         </div>
@@ -969,12 +950,14 @@
     </div>
   </section>
 
-  <!-- RESEARCH & EXPERIENCE -->
-  <section id="research">
-    <h2 class="sh sh-peach">research &amp; experience</h2>
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <h2 class="sh sh-peach">experience</h2>
     <div class="divider"></div>
 
-    <div class="feat-card" style="border-left: 2px solid var(--peach);">
+    <p class="sh sh-peach" style="margin-bottom:0.75rem; margin-top:0;">professional</p>
+
+    <div class="feat-card" style="border-left: 2px solid var(--peach); margin-bottom:1.75rem;">
       <div class="feat-meta">jan 2025 → present · internship</div>
       <h3 style="color: var(--peach);">inpe — national institute for space research</h3>
       <p class="feat-desc">
@@ -982,7 +965,7 @@
         station measurements to calibrate cams (copernicus atmosphere monitoring service)
         model outputs. developed an api to provide access to calibrated data.
       </p>
-      <div class="feat-contrib" style="border-left-color: var(--peach);">
+      <div class="feat-contrib">
         comparative study of calibration approaches for cams data ·
         api development for calibrated data access · data cleaning and analysis routines
       </div>
@@ -997,6 +980,8 @@
       </div>
     </div>
 
+    <p class="sh sh-teal" style="margin-bottom:0.75rem;">research</p>
+
     <div class="feat-card" style="border-left: 2px solid var(--teal);">
       <div class="feat-meta">2024-2 · undergraduate research · fatec sjc</div>
       <h3 style="color: var(--teal);">air quality classification via image processing</h3>
@@ -1005,7 +990,7 @@
         developed algorithms to process atmospheric pollutants (co, o₃, pm10, pm2.5),
         applied knn for classification, and used gis tools for geospatial visualization.
       </p>
-      <div class="feat-contrib" style="border-left-color: var(--teal);">
+      <div class="feat-contrib">
         advisor: prof. dr. fabrício g. m. de carvalho ·
         digital image processing and pattern recognition applied to air quality
       </div>
@@ -1145,7 +1130,7 @@
       'software developer',
       'data engineering intern @ inpe',
       'air quality researcher',
-      'backend engineer',
+      'full-stack engineer',
       'dsm fatec sjc student',
     ];
     let ri = 0, ci = 0, deleting = false;
@@ -1180,6 +1165,7 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(s => obs.observe(s));
   })();
+
 </script>
 </body>
 </html>
